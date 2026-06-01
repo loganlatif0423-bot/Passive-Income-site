@@ -1,723 +1,623 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Sharp Man | Grooming, Fitness & Wealth for Men 20–40</title>
-  <meta name="description" content="No-fluff guides on grooming, home fitness gear, and beginner investing for busy men who want to look, feel, and earn better.">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Sharp Man | Grooming, Fitness & Wealth</title>
+  <meta name="description" content="Top-rated grooming, fitness gear, and investing guides for men 20-40.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --black: #0a0a0a;
-      --charcoal: #1a1a1a;
-      --gold: #c9a84c;
-      --gold-light: #e8c97a;
-      --cream: #f5f0e8;
       --white: #ffffff;
-      --gray: #888;
-      --card-bg: #141414;
+      --offwhite: #f9f8f6;
+      --silver: #c8c8c8;
+      --silver2: #e8e8e4;
+      --gold: #c8a45a;
+      --gold2: #e8c87a;
+      --black: #0d0d0d;
+      --charcoal: #222222;
+      --mid: #666;
+      --border: #e2e0dc;
     }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      background: var(--black);
-      color: var(--white);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
-      line-height: 1.7;
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
       overflow-x: hidden;
     }
 
-    /* NAV */
+    /* ── NAV ── */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 60px;
-      background: rgba(10,10,10,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(201,168,76,0.15);
+      position: sticky; top: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 64px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
     }
-
     .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: var(--gold);
-      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--black); text-decoration: none;
     }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 36px;
+    .logo em { font-style: normal; color: var(--gold); }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--mid); text-decoration: none;
+      transition: color 0.2s;
     }
+    .nav-links a:hover { color: var(--gold); }
 
-    nav ul a {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.85rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      opacity: 0.7;
-      transition: opacity 0.2s, color 0.2s;
-    }
-
-    nav ul a:hover { opacity: 1; color: var(--gold); }
-
-    /* HERO */
+    /* ── HERO ── */
     .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 140px 60px 80px;
-      position: relative;
-      overflow: hidden;
+      min-height: 92vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 80px 64px;
+      position: relative; overflow: hidden;
+      background: var(--white);
     }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -200px; right: -200px;
-      width: 700px; height: 700px;
-      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    .hero-line {
+      position: absolute; top: 0; right: 180px;
+      width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--silver2) 20%, var(--silver2) 80%, transparent);
+    }
+    .hero-line2 {
+      position: absolute; top: 0; right: 380px;
+      width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--border) 30%, var(--border) 70%, transparent);
+    }
+    .hero-circle {
+      position: absolute; top: -100px; right: -100px;
+      width: 600px; height: 600px; border-radius: 50%;
+      border: 1px solid var(--border);
       pointer-events: none;
+      animation: spin 40s linear infinite;
     }
+    .hero-circle2 {
+      position: absolute; bottom: -150px; right: 100px;
+      width: 400px; height: 400px; border-radius: 50%;
+      border: 1px solid var(--silver2);
+      pointer-events: none;
+      animation: spin 25s linear infinite reverse;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    .hero-eyebrow {
-      font-size: 0.75rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--gold);
+      padding: 6px 16px; margin-bottom: 32px;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 24px;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.2s;
+      opacity: 0; animation: fadeUp 0.6s ease forwards 0.1s;
     }
+    .hero-tag span {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--gold);
+      animation: blink 1.8s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
 
     .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3rem, 7vw, 6.5rem);
-      font-weight: 900;
-      line-height: 1.05;
-      max-width: 800px;
-      margin-bottom: 28px;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.4s;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.8rem, 8vw, 7.5rem);
+      font-weight: 700; line-height: 0.95;
+      max-width: 700px;
+      margin-bottom: 32px;
+      opacity: 0; animation: fadeUp 0.8s ease forwards 0.25s;
     }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--gold);
+    .hero h1 .stroke {
+      -webkit-text-stroke: 1.5px var(--black);
+      color: transparent;
     }
+    .hero h1 .gold { color: var(--gold); }
 
-    .hero p {
-      font-size: 1.1rem;
-      max-width: 520px;
-      color: rgba(255,255,255,0.65);
+    .hero-sub {
+      font-size: 1rem; color: var(--mid);
+      max-width: 440px; line-height: 1.75;
       margin-bottom: 48px;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.6s;
+      opacity: 0; animation: fadeUp 0.7s ease forwards 0.45s;
     }
 
-    .hero-cta {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.8s;
+    .hero-btns {
+      display: flex; gap: 14px;
+      opacity: 0; animation: fadeUp 0.7s ease forwards 0.6s;
     }
-
-    .btn-primary {
-      background: var(--gold);
-      color: var(--black);
-      padding: 14px 36px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
+    .btn-dark {
+      background: var(--black); color: var(--white);
+      padding: 14px 34px; text-decoration: none;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      border-radius: 3px;
       transition: background 0.2s, transform 0.2s;
     }
-
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--white);
-      padding: 14px 36px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: 1px solid rgba(255,255,255,0.3);
-      cursor: pointer;
+    .btn-dark:hover { background: var(--charcoal); transform: translateY(-2px); }
+    .btn-outline-dark {
+      background: transparent; color: var(--black);
+      padding: 14px 34px; text-decoration: none;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      border: 1px solid var(--border); border-radius: 3px;
       transition: border-color 0.2s, color 0.2s;
     }
+    .btn-outline-dark:hover { border-color: var(--gold); color: var(--gold); }
 
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-
-    .scroll-indicator {
-      position: absolute;
-      bottom: 40px; left: 60px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.75rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gray);
-      opacity: 0;
-      animation: fadeUp 1s ease forwards 1.2s;
-    }
-
-    .scroll-line {
-      width: 40px;
-      height: 1px;
-      background: var(--gold);
-    }
-
-    /* PILLARS */
-    .pillars {
-      padding: 100px 60px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      background: rgba(201,168,76,0.08);
-    }
-
-    .pillar {
-      background: var(--card-bg);
-      padding: 60px 48px;
-      position: relative;
+    /* ── TICKER ── */
+    .ticker {
       overflow: hidden;
-      transition: background 0.3s;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 0; background: var(--offwhite);
+    }
+    .ticker-track {
+      display: flex; gap: 60px;
+      animation: ticker 18s linear infinite;
+      white-space: nowrap;
+    }
+    .t-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--silver);
+    }
+    .t-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink:0; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    /* ── DIRECTORY TABS ── */
+    .directory {
+      padding: 80px 64px;
+      background: var(--white);
+    }
+    .dir-header { text-align: center; margin-bottom: 52px; }
+    .dir-eyebrow {
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+    }
+    .dir-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .dir-sub { font-size: 0.9rem; color: var(--mid); }
+
+    /* TAB BUTTONS */
+    .tabs {
+      display: flex; justify-content: center;
+      gap: 4px; margin-bottom: 56px;
+      background: var(--offwhite);
+      padding: 6px; border-radius: 8px;
+      width: fit-content; margin-left: auto; margin-right: auto;
+    }
+    .tab-btn {
+      padding: 11px 32px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      border: none; cursor: pointer;
+      border-radius: 5px; background: transparent;
+      color: var(--mid);
+      transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+    }
+    .tab-btn.active {
+      background: var(--black); color: var(--white);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+    .tab-btn:hover:not(.active) { color: var(--gold); }
+
+    /* PANELS */
+    .panel { display: none; animation: panelIn 0.45s ease; }
+    .panel.active { display: block; }
+    @keyframes panelIn {
+      from { opacity:0; transform: translateY(16px); }
+      to   { opacity:1; transform: translateY(0); }
     }
 
-    .pillar:hover { background: #1e1e1e; }
-
-    .pillar::after {
+    /* PRODUCT GRID */
+    .pgrid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+    .pcard {
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 30px 26px;
+      background: var(--white);
+      display: flex; flex-direction: column;
+      transition: border-color 0.25s, transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .pcard::before {
       content: '';
-      position: absolute;
-      bottom: 0; left: 0;
+      position: absolute; bottom: 0; left: 0;
       width: 0; height: 2px;
-      background: var(--gold);
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
       transition: width 0.4s ease;
     }
-
-    .pillar:hover::after { width: 100%; }
-
-    .pillar-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 4rem;
-      font-weight: 900;
-      color: rgba(201,168,76,0.12);
-      line-height: 1;
-      margin-bottom: 16px;
+    .pcard:hover {
+      border-color: rgba(200,164,90,0.3);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.07);
     }
-
-    .pillar-icon {
-      font-size: 2rem;
-      margin-bottom: 20px;
+    .pcard:hover::before { width: 100%; }
+    .pcat {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
     }
-
-    .pillar h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      margin-bottom: 14px;
-      color: var(--white);
+    .pcard h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 700;
+      line-height: 1.25; margin-bottom: 10px;
     }
-
-    .pillar p {
-      color: rgba(255,255,255,0.55);
-      font-size: 0.95rem;
-      line-height: 1.8;
+    .pcard p {
+      font-size: 0.83rem; color: var(--mid);
+      line-height: 1.75; flex: 1; margin-bottom: 24px;
     }
-
-    /* SECTION HEADERS */
-    .section-header {
-      text-align: center;
-      padding: 100px 60px 60px;
-    }
-
-    .section-tag {
-      font-size: 0.72rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 16px;
-    }
-
-    .section-header h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 900;
-      max-width: 600px;
-      margin: 0 auto 20px;
-      line-height: 1.15;
-    }
-
-    .section-header p {
-      color: rgba(255,255,255,0.5);
-      max-width: 500px;
-      margin: 0 auto;
-      font-size: 1rem;
-    }
-
-    /* PRODUCT CARDS */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      padding: 0 60px 100px;
-    }
-
-    .product-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(255,255,255,0.06);
-      padding: 40px 36px;
-      position: relative;
-      transition: border-color 0.3s, transform 0.3s;
-    }
-
-    .product-card:hover {
-      border-color: rgba(201,168,76,0.4);
-      transform: translateY(-4px);
-    }
-
-    .product-tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid rgba(201,168,76,0.4);
-      padding: 4px 12px;
-      margin-bottom: 20px;
-    }
-
-    .product-card h4 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      margin-bottom: 12px;
-      line-height: 1.3;
-    }
-
-    .product-card p {
-      color: rgba(255,255,255,0.5);
-      font-size: 0.9rem;
-      line-height: 1.7;
-      margin-bottom: 28px;
-    }
-
-    .product-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--gold);
+    .plink {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--black); color: var(--white);
+      padding: 12px 18px; border-radius: 6px;
       text-decoration: none;
-      font-size: 0.8rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 500;
-      transition: gap 0.2s;
-    }
-
-    .product-link:hover { gap: 14px; }
-
-    .product-link::after { content: '→'; }
-
-    /* FEATURED GUIDE */
-    .featured {
-      margin: 0 60px 100px;
-      background: var(--charcoal);
-      border: 1px solid rgba(201,168,76,0.2);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      overflow: hidden;
-    }
-
-    .featured-content {
-      padding: 80px 60px;
-    }
-
-    .featured-visual {
-      background: linear-gradient(135deg, rgba(201,168,76,0.15) 0%, rgba(10,10,10,0) 60%),
-                  repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(201,168,76,0.03) 20px, rgba(201,168,76,0.03) 21px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 8rem;
-      font-weight: 900;
-      color: rgba(201,168,76,0.08);
-      letter-spacing: -5px;
-    }
-
-    .featured-content .section-tag { text-align: left; }
-
-    .featured-content h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.4rem;
-      font-weight: 900;
-      line-height: 1.15;
-      margin: 16px 0 20px;
-    }
-
-    .featured-content p {
-      color: rgba(255,255,255,0.55);
-      margin-bottom: 36px;
-      line-height: 1.8;
-    }
-
-    /* INVESTING SECTION */
-    .invest-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      padding: 0 60px 100px;
-    }
-
-    .invest-card {
-      border-top: 2px solid rgba(201,168,76,0.3);
-      padding: 36px 0 0;
-    }
-
-    .invest-card:first-child { border-color: var(--gold); }
-
-    .invest-card h4 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      margin-bottom: 12px;
-    }
-
-    .invest-card p {
-      color: rgba(255,255,255,0.5);
-      font-size: 0.9rem;
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
-    /* AFFILIATE DISCLAIMER */
-    .disclaimer {
-      text-align: center;
-      padding: 20px 60px 0;
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.25);
-      letter-spacing: 0.5px;
-    }
-
-    /* NEWSLETTER */
-    .newsletter {
-      margin: 80px 60px;
-      background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(10,10,10,0) 70%);
-      border: 1px solid rgba(201,168,76,0.2);
-      padding: 80px 60px;
-      text-align: center;
-    }
-
-    .newsletter h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.4rem;
-      font-weight: 900;
-      margin-bottom: 16px;
-    }
-
-    .newsletter p {
-      color: rgba(255,255,255,0.5);
-      margin-bottom: 40px;
-    }
-
-    .email-form {
-      display: flex;
-      max-width: 480px;
-      margin: 0 auto;
-      gap: 0;
-    }
-
-    .email-form input {
-      flex: 1;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-right: none;
-      color: var(--white);
-      padding: 14px 20px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .email-form input::placeholder { color: rgba(255,255,255,0.3); }
-
-    .email-form button {
-      background: var(--gold);
-      color: var(--black);
-      border: none;
-      padding: 14px 28px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      cursor: pointer;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
       transition: background 0.2s;
     }
+    .plink:hover { background: var(--charcoal); }
+    .plink-arr {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+    }
 
-    .email-form button:hover { background: var(--gold-light); }
+    /* INVEST CARDS */
+    .icard {
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 36px 30px;
+      background: var(--white);
+      transition: border-color 0.25s, transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .icard:hover {
+      border-color: rgba(200,164,90,0.4);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.07);
+    }
+    .icard-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 700;
+      color: rgba(200,164,90,0.15); line-height: 1;
+      margin-bottom: 8px;
+    }
+    .icard h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 700;
+      margin-bottom: 12px; line-height: 1.3;
+    }
+    .icard p {
+      font-size: 0.83rem; color: var(--mid);
+      line-height: 1.75; margin-bottom: 26px;
+    }
+    .ilink {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--gold); text-decoration: none;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      transition: gap 0.2s;
+    }
+    .ilink:hover { gap: 14px; }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--black); color: var(--white);
+      padding: 80px 64px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .strip-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .strip-left h2 em { font-style: normal; color: var(--gold); }
+    .strip-left p { color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.75; }
+    .nl-form { display: flex; flex-direction: column; gap: 12px; }
+    .nl-input {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--white); padding: 15px 20px;
+      font-family: 'Manrope', sans-serif; font-size: 0.88rem;
+      outline: none; border-radius: 4px;
+      transition: border-color 0.2s;
+    }
+    .nl-input:focus { border-color: rgba(200,164,90,0.5); }
+    .nl-input::placeholder { color: rgba(255,255,255,0.3); }
+    .nl-btn {
+      background: var(--gold); color: var(--black);
+      border: none; padding: 15px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      border-radius: 4px; cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nl-btn:hover { background: var(--gold2); transform: translateY(-2px); }
+    .nl-note { font-size: 0.7rem; color: rgba(255,255,255,0.25); text-align: center; }
 
     /* FOOTER */
     footer {
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding: 60px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
+      border-top: 1px solid var(--border);
+      padding: 40px 64px;
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 20px;
+    }
+    .footer-copy { font-size: 0.74rem; color: #aaa; line-height: 1.6; }
+    .footer-nav { display:flex; gap:24px; list-style:none; }
+    .footer-nav a {
+      font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: #aaa; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: var(--gold); }
+
+    /* DISCLAIMER */
+    .disc {
+      font-size: 0.68rem; color: #bbb;
+      text-align: center; padding: 6px 64px;
     }
 
-    footer .logo { font-size: 1.1rem; }
-
-    footer p {
-      color: rgba(255,255,255,0.25);
-      font-size: 0.8rem;
+    /* REVEAL */
+    .reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
+    .reveal.on { opacity:1; transform:none; }
 
-    footer nav ul {
-      gap: 24px;
-    }
-
-    footer nav ul a {
-      font-size: 0.78rem;
-      opacity: 0.4;
-    }
-
-    /* ANIMATIONS */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
     }
 
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      nav { padding: 16px 24px; }
-      nav ul { display: none; }
-      .hero { padding: 120px 24px 60px; }
-      .pillars { grid-template-columns: 1fr; padding: 40px 24px; }
-      .section-header { padding: 60px 24px 40px; }
-      .products-grid { grid-template-columns: 1fr; padding: 0 24px 60px; }
-      .featured { grid-template-columns: 1fr; margin: 0 24px 60px; }
-      .featured-visual { display: none; }
-      .featured-content { padding: 48px 32px; }
-      .invest-grid { grid-template-columns: 1fr; padding: 0 24px 60px; }
-      .newsletter { margin: 40px 24px; padding: 48px 24px; }
-      .email-form { flex-direction: column; }
-      .email-form input { border-right: 1px solid rgba(255,255,255,0.12); border-bottom: none; }
-      footer { padding: 40px 24px; flex-direction: column; text-align: center; }
-      footer nav ul { justify-content: center; flex-wrap: wrap; }
-      .scroll-indicator { display: none; }
+    /* MOBILE */
+    @media(max-width:860px){
+      nav { padding: 14px 20px; }
+      .nav-links { display:none; }
+      .hero { padding: 60px 20px; min-height: auto; }
+      .hero-line, .hero-line2, .hero-circle, .hero-circle2 { display:none; }
+      .directory { padding: 60px 20px; }
+      .tabs { flex-wrap: wrap; width: 100%; }
+      .tab-btn { flex: 1; min-width: 100px; }
+      .pgrid { grid-template-columns: 1fr; }
+      .strip { grid-template-columns: 1fr; padding: 60px 20px; gap: 36px; }
+      footer { padding: 30px 20px; flex-direction: column; text-align: center; }
+      .footer-nav { justify-content: center; }
+      .disc { padding: 6px 20px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <a href="#" class="logo">THE SHARP MAN</a>
-    <ul>
-      <li><a href="#grooming">Grooming</a></li>
-      <li><a href="#fitness">Fitness</a></li>
-      <li><a href="#investing">Investing</a></li>
-    </ul>
-  </nav>
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">THE <em>SHARP</em> MAN</a>
+  <ul class="nav-links">
+    <li><a href="#directory">Grooming</a></li>
+    <li><a href="#directory">Fitness</a></li>
+    <li><a href="#directory">Investing</a></li>
+  </ul>
+</nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <p class="hero-eyebrow">For Men Who Mean Business</p>
-    <h1>Look Sharp.<br>Train Smart.<br>Build <em>Wealth.</em></h1>
-    <p>Straight-talk guides on the grooming products, fitness gear, and beginner investment moves that actually make a difference. No fluff. No hype.</p>
-    <div class="hero-cta">
-      <a href="#grooming" class="btn-primary">Explore Guides</a>
-      <a href="#investing" class="btn-outline">Start Investing</a>
-    </div>
-    <div class="scroll-indicator">
-      <span class="scroll-line"></span>
-      Scroll to explore
-    </div>
-  </section>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-line"></div>
+  <div class="hero-line2"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle2"></div>
 
-  <!-- PILLARS -->
-  <section class="pillars">
-    <div class="pillar">
-      <div class="pillar-number">01</div>
-      <div class="pillar-icon">🪒</div>
-      <h3>Grooming</h3>
-      <p>The products worth spending on, the ones to skip, and the routines that take less than five minutes — tested and ranked by real results.</p>
-    </div>
-    <div class="pillar">
-      <div class="pillar-number">02</div>
-      <div class="pillar-icon">💪</div>
-      <h3>Home Fitness</h3>
-      <p>Build a capable home gym without blowing your budget. Resistance bands to adjustable dumbbells — everything you need, nothing you don't.</p>
-    </div>
-    <div class="pillar">
-      <div class="pillar-number">03</div>
-      <div class="pillar-icon">📈</div>
-      <h3>Investing</h3>
-      <p>You don't need a finance degree to start building wealth. We break down the books, apps, and beginner moves that actually compound over time.</p>
-    </div>
-  </section>
+  <div class="hero-tag"><span></span> For Men 20–40</div>
+  <h1>
+    Groom.<br>
+    <span class="stroke">Train.</span><br>
+    <span class="gold">Invest.</span>
+  </h1>
+  <p class="hero-sub">Curated Amazon picks and honest guides on grooming, home fitness, and beginner investing. Short, sharp, and built for results.</p>
+  <div class="hero-btns">
+    <a href="#directory" class="btn-dark">Shop the Guide</a>
+    <a href="#directory" class="btn-outline-dark">Investing Books →</a>
+  </div>
+</section>
 
-  <!-- GROOMING -->
-  <div id="grooming" class="section-header">
-    <p class="section-tag">Level Up Your Look</p>
-    <h2>Grooming Essentials That Deliver</h2>
-    <p>Curated picks for the man who cares about his appearance but doesn't have hours to spare.</p>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="t-item"><span class="t-dot"></span>Grooming</span>
+    <span class="t-item"><span class="t-dot"></span>Home Fitness</span>
+    <span class="t-item"><span class="t-dot"></span>Investing</span>
+    <span class="t-item"><span class="t-dot"></span>Amazon Picks</span>
+    <span class="t-item"><span class="t-dot"></span>Men 20–40</span>
+    <span class="t-item"><span class="t-dot"></span>The Sharp Man</span>
+    <span class="t-item"><span class="t-dot"></span>No Fluff</span>
+    <span class="t-item"><span class="t-dot"></span>Real Results</span>
+    <!-- duplicate -->
+    <span class="t-item"><span class="t-dot"></span>Grooming</span>
+    <span class="t-item"><span class="t-dot"></span>Home Fitness</span>
+    <span class="t-item"><span class="t-dot"></span>Investing</span>
+    <span class="t-item"><span class="t-dot"></span>Amazon Picks</span>
+    <span class="t-item"><span class="t-dot"></span>Men 20–40</span>
+    <span class="t-item"><span class="t-dot"></span>The Sharp Man</span>
+    <span class="t-item"><span class="t-dot"></span>No Fluff</span>
+    <span class="t-item"><span class="t-dot"></span>Real Results</span>
+  </div>
+</div>
+
+<!-- DIRECTORY -->
+<section class="directory" id="directory">
+  <div class="dir-header reveal">
+    <p class="dir-eyebrow">Product Directory</p>
+    <h2 class="dir-title">Everything You Need.<br>Nothing You Don't.</h2>
+    <p class="dir-sub">Click a category below to instantly browse products.</p>
   </div>
 
-  <div class="disclaimer">As an Amazon Associate I earn from qualifying purchases.</div>
-
-  <div class="products-grid">
-    <div class="product-card">
-      <span class="product-tag">Skincare</span>
-      <h4>Men's Daily Moisturizer</h4>
-      <p>A lightweight, non-greasy formula that keeps your skin hydrated all day. The single most impactful grooming product you can add to your routine right now.</p>
-      <a href="https://www.amazon.com/s?k=mens+daily+moisturizer&tag=lifestyle08fb-20" class="product-link" target="_blank" rel="nofollow">Shop on Amazon</a>
-    </div>
-    <div class="product-card">
-      <span class="product-tag">Shaving</span>
-      <h4>Safety Razor Starter Kit</h4>
-      <p>A quality safety razor delivers a cleaner shave than disposables at a fraction of the long-term cost. This is the upgrade your bathroom has been waiting for.</p>
-      <a href="https://www.amazon.com/s?k=safety+razor+starter+kit&tag=lifestyle08fb-20" class="product-link" target="_blank" rel="nofollow">Shop on Amazon</a>
-    </div>
-    <div class="product-card">
-      <span class="product-tag">Fragrance</span>
-      <h4>Premium Deodorant</h4>
-      <p>Move beyond the generic blue can. Fine-fragrance deodorants are changing the game for men — and the best ones double as a subtle signature scent.</p>
-      <a href="https://www.amazon.com/s?k=mens+premium+deodorant&tag=lifestyle08fb-20" class="product-link" target="_blank" rel="nofollow">Shop on Amazon</a>
-    </div>
-    <div class="product-card">
-      <span class="product-tag">Hair</span>
-      <h4>Beard & Hair Grooming Kit</h4>
-      <p>Everything for your head and face in one kit. A sharp beard and well-kept hair are the fastest visual upgrades a man can make.</p>
-      <a href="https://www.amazon.com/s?k=mens+beard+grooming+kit&tag=lifestyle08fb-20" class="product-link" target="_blank" rel="nofollow">Shop on Amazon</a>
-    </div>
-    <div class="product-card">
-      <span class="product-tag">Skincare</span>
-      <h4>Under-Eye Cream for Men</h4>
-      <p>Reduces puffiness and dark circles without feeling heavy. Your eyes say more than you think — take care of them.</p>
-      <a href="https://www.amazon.com/s?k=mens+under+eye+cream&tag=lifestyle08fb-20" class="product-link" target="_blank" rel="nofollow">Shop on Amazon</a>
-    </div>
-    <div class="product-card">
-      <span class="product-tag">Face Wash</span>
-      <h4>Daily Face Cleanser</h4>
-      <p>Wash your face twice a day with a proper cleanser — not body wash. This is grooming 101 and the foundation every solid routine is built on.</p>
-      <a href="https://www.amazon.com/s?k=mens+face+cleanser&tag=lifestyle08fb-20" class="product-link" target="_blank" rel="nofollow">Shop on Amazon</a>
-    </div>
+  <!-- TABS -->
+  <div class="tabs reveal">
+    <button class="tab-btn active" onclick="switchTab('grooming', this)">🪒 Grooming</button>
+    <button class="tab-btn" onclick="switchTab('fitness', this)">💪 Fitness</button>
+    <button class="tab-btn" onclick="switchTab('investing', this)">📈 Investing</button>
   </div>
 
-  <!-- FITNESS -->
-  <div id="fitness" class="section-header">
-    <p class="section-tag">Train Without Leaving Home</p>
-    <h2>Home Gym Gear Worth Every Dollar</h2>
-    <p>You don't need a membership. You need the right tools and the right plan.</p>
-  </div>
+  <p class="disc">As an Amazon Associate I earn from qualifying purchases — at no extra cost to you.</p>
 
-  <!-- FEATURED FITNESS -->
-  <div class="featured">
-    <div class="featured-content">
-      <p class="section-tag">Editor's Pick</p>
-      <h2>Start With Resistance Bands. Seriously.</h2>
-      <p>Before you spend a dollar on a rack or a barbell, grab a quality resistance band set. They're versatile, affordable, joint-friendly, and backed by years of Google Trends data showing consistent demand — they never went out of style after COVID. Build strength, burn fat, and travel with your workout. This is the smartest starting point for any home gym.</p>
-      <a href="https://www.amazon.com/s?k=resistance+bands+set&tag=lifestyle08fb-20" class="btn-primary" target="_blank" rel="nofollow">Shop Resistance Bands</a>
-    </div>
-    <div class="featured-visual">GYM</div>
-  </div>
-
-  <div class="products-grid">
-    <div class="product-card">
-      <span class="product-tag">Strength</span>
-      <h4>Adjustable Dumbbells</h4>
-      <p>Replace an entire rack of weights with a single pair. Adjustable dumbbells are the best investment per square foot of any home gym setup.</p>
-      <a href="https://www.amazon.com/s?k=adjustable+dumbbells&tag=lifestyle08fb-20" class="product-link" target="_blank" rel="nofollow">Shop on Amazon</a>
-    </div>
-    <div class="product-card">
-      <span class="product-tag">Upper Body</span>
-      <h4>Doorframe Pull-Up Bar</h4>
-      <p>Installs in seconds, requires no drilling, and gives you one of the most effective upper-body exercises in existence. A must-have for any home gym.</p>
-      <a href="https://www.amazon.com/s?k=doorframe+pull+up+bar&tag=lifestyle08fb-20" class="product-link" target="_blank" rel="nofollow">Shop on Amazon</a>
-    </div>
-    <div class="product-card">
-      <span class="product-tag">Recovery</span>
-      <h4>Foam Roller Kit</h4>
-      <p>Train harder and recover faster. A foam roller is the underrated tool that separates consistent lifters from the ones who constantly get sidelined.</p>
-      <a href="https://www.amazon.com/s?k=foam+roller+fitness&tag=lifestyle08fb-20" class="product-link" target="_blank" rel="nofollow">Shop on Amazon</a>
+  <!-- GROOMING PANEL -->
+  <div class="panel active" id="panel-grooming">
+    <div class="pgrid">
+      <div class="pcard">
+        <div class="pcat">Skincare</div>
+        <h4>Men's Daily Moisturizer</h4>
+        <p>Lightweight, non-greasy, and the single most impactful grooming upgrade you can make today.</p>
+        <a href="https://www.amazon.com/s?k=mens+daily+moisturizer&tag=lifestyle08fb-20" class="plink" target="_blank" rel="nofollow">Shop Amazon <span class="plink-arr">→</span></a>
+      </div>
+      <div class="pcard">
+        <div class="pcat">Shaving</div>
+        <h4>Safety Razor Starter Kit</h4>
+        <p>Closer shave, zero waste, fraction of the cost. The upgrade your routine has been missing.</p>
+        <a href="https://www.amazon.com/s?k=safety+razor+starter+kit&tag=lifestyle08fb-20" class="plink" target="_blank" rel="nofollow">Shop Amazon <span class="plink-arr">→</span></a>
+      </div>
+      <div class="pcard">
+        <div class="pcat">Fragrance</div>
+        <h4>Premium Deodorant</h4>
+        <p>Fine-fragrance deodorants that double as a subtle signature scent. Leave the blue can behind.</p>
+        <a href="https://www.amazon.com/s?k=mens+premium+deodorant&tag=lifestyle08fb-20" class="plink" target="_blank" rel="nofollow">Shop Amazon <span class="plink-arr">→</span></a>
+      </div>
+      <div class="pcard">
+        <div class="pcat">Hair & Beard</div>
+        <h4>Complete Grooming Kit</h4>
+        <p>Sharp beard, clean hair — the two fastest visual upgrades. Everything in one box.</p>
+        <a href="https://www.amazon.com/s?k=mens+beard+grooming+kit&tag=lifestyle08fb-20" class="plink" target="_blank" rel="nofollow">Shop Amazon <span class="plink-arr">→</span></a>
+      </div>
+      <div class="pcard">
+        <div class="pcat">Eye Care</div>
+        <h4>Under-Eye Cream</h4>
+        <p>Kills puffiness and dark circles fast. Your eyes communicate before you say a single word.</p>
+        <a href="https://www.amazon.com/s?k=mens+under+eye+cream&tag=lifestyle08fb-20" class="plink" target="_blank" rel="nofollow">Shop Amazon <span class="plink-arr">→</span></a>
+      </div>
+      <div class="pcard">
+        <div class="pcat">Face Wash</div>
+        <h4>Daily Face Cleanser</h4>
+        <p>Stop using body wash on your face. A proper cleanser is grooming 101 — this is the best one.</p>
+        <a href="https://www.amazon.com/s?k=mens+face+cleanser&tag=lifestyle08fb-20" class="plink" target="_blank" rel="nofollow">Shop Amazon <span class="plink-arr">→</span></a>
+      </div>
     </div>
   </div>
 
-  <!-- INVESTING -->
-  <div id="investing" class="section-header">
-    <p class="section-tag">Build Long-Term Wealth</p>
-    <h2>Beginner Investing: Where to Actually Start</h2>
-    <p>Your money is doing nothing sitting in a savings account. Here's how to start changing that today.</p>
-  </div>
-
-  <div class="invest-grid">
-    <div class="invest-card">
-      <p class="section-tag">Must-Read #1</p>
-      <h4>The Intelligent Investor</h4>
-      <p>Benjamin Graham's classic is the foundation of value investing and has made more millionaires than any other book on the subject. Start here.</p>
-      <a href="https://www.amazon.com/s?k=the+intelligent+investor&tag=lifestyle08fb-20" class="product-link" target="_blank" rel="nofollow">Get the Book</a>
-    </div>
-    <div class="invest-card">
-      <p class="section-tag">Must-Read #2</p>
-      <h4>I Will Teach You To Be Rich</h4>
-      <p>Ramit Sethi's no-nonsense guide to automating your finances, eliminating debt, and investing without thinking about it every day. Perfect for your 20s and 30s.</p>
-      <a href="https://www.amazon.com/s?k=i+will+teach+you+to+be+rich&tag=lifestyle08fb-20" class="product-link" target="_blank" rel="nofollow">Get the Book</a>
-    </div>
-    <div class="invest-card">
-      <p class="section-tag">Must-Read #3</p>
-      <h4>The Simple Path to Wealth</h4>
-      <p>JL Collins makes index fund investing so simple you'll wonder why you ever thought it was complicated. This book could change your financial trajectory permanently.</p>
-      <a href="https://www.amazon.com/s?k=the+simple+path+to+wealth&tag=lifestyle08fb-20" class="product-link" target="_blank" rel="nofollow">Get the Book</a>
-    </div>
-  </div>
-
-  <!-- NEWSLETTER -->
-  <div class="newsletter">
-    <h2>Stay Sharp.</h2>
-    <p>New guides, product reviews, and wealth-building moves — delivered directly to you. No spam, ever.</p>
-    <div class="email-form">
-      <input type="email" placeholder="Your email address" />
-      <button type="button">Subscribe</button>
+  <!-- FITNESS PANEL -->
+  <div class="panel" id="panel-fitness">
+    <div class="pgrid">
+      <div class="pcard">
+        <div class="pcat">Best Start</div>
+        <h4>Resistance Band Set</h4>
+        <p>The smartest first buy for any home gym. Versatile, portable, and brutally effective — start here.</p>
+        <a href="https://www.amazon.com/s?k=resistance+bands+set&tag=lifestyle08fb-20" class="plink" target="_blank" rel="nofollow">Shop Amazon <span class="plink-arr">→</span></a>
+      </div>
+      <div class="pcard">
+        <div class="pcat">Strength</div>
+        <h4>Adjustable Dumbbells</h4>
+        <p>Replace an entire rack with one pair. Best investment per square foot of any home setup.</p>
+        <a href="https://www.amazon.com/s?k=adjustable+dumbbells&tag=lifestyle08fb-20" class="plink" target="_blank" rel="nofollow">Shop Amazon <span class="plink-arr">→</span></a>
+      </div>
+      <div class="pcard">
+        <div class="pcat">Upper Body</div>
+        <h4>Doorframe Pull-Up Bar</h4>
+        <p>No drilling. No installation. One of the best upper-body moves available — in your doorframe.</p>
+        <a href="https://www.amazon.com/s?k=doorframe+pull+up+bar&tag=lifestyle08fb-20" class="plink" target="_blank" rel="nofollow">Shop Amazon <span class="plink-arr">→</span></a>
+      </div>
+      <div class="pcard">
+        <div class="pcat">Recovery</div>
+        <h4>Foam Roller Kit</h4>
+        <p>Train harder, recover faster. The underrated tool that keeps consistent men from getting sidelined.</p>
+        <a href="https://www.amazon.com/s?k=foam+roller+fitness&tag=lifestyle08fb-20" class="plink" target="_blank" rel="nofollow">Shop Amazon <span class="plink-arr">→</span></a>
+      </div>
     </div>
   </div>
 
-  <!-- FOOTER -->
-  <footer>
-    <a href="#" class="logo">THE SHARP MAN</a>
-    <p>© 2026 The Sharp Man. All rights reserved.<br>As an Amazon Associate I earn from qualifying purchases.</p>
-    <nav>
-      <ul>
-        <li><a href="#grooming">Grooming</a></li>
-        <li><a href="#fitness">Fitness</a></li>
-        <li><a href="#investing">Investing</a></li>
-      </ul>
-    </nav>
-  </footer>
+  <!-- INVESTING PANEL -->
+  <div class="panel" id="panel-investing">
+    <div class="pgrid">
+      <div class="icard">
+        <div class="icard-num">01</div>
+        <h4>The Intelligent Investor</h4>
+        <p>Benjamin Graham's foundational guide to value investing. More fortunes have been built on this book than almost any other. Start here.</p>
+        <a href="https://www.amazon.com/s?k=the+intelligent+investor&tag=lifestyle08fb-20" class="ilink" target="_blank" rel="nofollow">Get the Book →</a>
+      </div>
+      <div class="icard">
+        <div class="icard-num">02</div>
+        <h4>I Will Teach You To Be Rich</h4>
+        <p>Ramit Sethi's no-nonsense guide to automating finances, crushing debt, and investing on autopilot. Perfect for men in their 20s and 30s.</p>
+        <a href="https://www.amazon.com/s?k=i+will+teach+you+to+be+rich&tag=lifestyle08fb-20" class="ilink" target="_blank" rel="nofollow">Get the Book →</a>
+      </div>
+      <div class="icard">
+        <div class="icard-num">03</div>
+        <h4>The Simple Path to Wealth</h4>
+        <p>JL Collins strips investing down to its simplest form. After reading this, you'll wonder why you ever waited so long to start.</p>
+        <a href="https://www.amazon.com/s?k=the+simple+path+to+wealth&tag=lifestyle08fb-20" class="ilink" target="_blank" rel="nofollow">Get the Book →</a>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- NEWSLETTER STRIP -->
+<div class="strip reveal">
+  <div class="strip-left">
+    <h2>Stay sharp.<br><em>Always.</em></h2>
+    <p>New guides, top picks, and wealth-building moves delivered straight to you. Zero spam. Unsubscribe any time.</p>
+  </div>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="Your email address"/>
+    <button class="nl-btn">Subscribe Free</button>
+    <p class="nl-note">No spam. Unsubscribe any time.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">THE <em>SHARP</em> MAN</a>
+  <p class="footer-copy">© 2026 The Sharp Man. All rights reserved.<br>As an Amazon Associate I earn from qualifying purchases.</p>
+  <ul class="footer-nav">
+    <li><a href="#directory">Grooming</a></li>
+    <li><a href="#directory">Fitness</a></li>
+    <li><a href="#directory">Investing</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Tab switcher
+  function switchTab(name, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if(e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 90);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
 </body>
 </html>
-
